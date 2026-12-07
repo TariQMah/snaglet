@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { Tooltip, type TooltipSide } from './Tooltip';
+import { cn } from '@desktop/utils/classNames';
 import styles from './Tooltip.module.scss';
 
 export interface HelpTooltipProps {
@@ -25,7 +26,7 @@ export function HelpTooltip({ label, ariaLabel, side = 'left', className }: Help
     <Tooltip
       label={label}
       side={side}
-      className={[styles.helpBubble, className].filter(Boolean).join(' ')}
+      className={cn(styles.helpBubble, className)}
     >
       <span
         role="button"
